@@ -40,15 +40,17 @@ VITE_EMAILJS_TEMPLATE_ID=tu_template_id
 VITE_EMAILJS_PUBLIC_KEY=tu_public_key
 ```
 
-> El `.env` está en `.gitignore` y **no se sube a GitHub**. En el deploy,
-> cargá las mismas variables como *secrets* del repositorio. Si faltan,
-> el formulario muestra un aviso con medios alternativos en vez de fallar.
+> El `.env` está en `.gitignore` y **no se sube a GitHub**. Los IDs de EmailJS
+> son públicos (se incluyen en el bundle), por eso el workflow los define directo.
+> Si faltan, el formulario muestra un aviso con medios alternativos en vez de fallar.
 
 ## Deploy en GitHub Pages
 
-1. Subí el repo a GitHub y agregá los secrets `VITE_EMAILJS_SERVICE_ID`,
-   `VITE_EMAILJS_TEMPLATE_ID` y `VITE_EMAILJS_PUBLIC_KEY`
-   (*Settings → Secrets and variables → Actions*).
+1. Subí el repo a GitHub. El workflow ya incluye los IDs públicos de EmailJS
+   en `.github/workflows/deploy.yml` (no son secretos: viajan en el bundle).
+   Si preferís usar secrets, reemplazá esos valores por
+   `${{ secrets.VITE_EMAILJS_SERVICE_ID }}`, etc. y cargalos en
+   *Settings → Secrets and variables → Actions*.
 2. Activá Pages: *Settings → Pages → Source: GitHub Actions*.
 3. Cada push a `main` ejecuta `.github/workflows/deploy.yml` (instala, buildea
    con los secrets y publica `dist/`). El `base: "./"` de `vite.config.js`

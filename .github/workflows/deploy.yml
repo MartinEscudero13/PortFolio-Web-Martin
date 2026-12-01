@@ -33,9 +33,11 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+          # IDs públicos de EmailJS: se incluyen en el bundle del cliente, no son secretos.
+          # Si cambian, actualizá estos valores (o los secrets VITE_EMAILJS_* del repo).
+          VITE_EMAILJS_SERVICE_ID: service_94putlk
+          VITE_EMAILJS_TEMPLATE_ID: template_4dvptte
+          VITE_EMAILJS_PUBLIC_KEY: 6gsnsOR4KzqvbscRa
 
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v3

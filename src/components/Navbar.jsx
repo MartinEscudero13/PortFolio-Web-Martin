@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Mail } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const LINKS = [
   { label: "Inicio", href: "#inicio" },
@@ -26,34 +26,42 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "bg-[#030712]/80 backdrop-blur-md sm:backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)]"
-          : "bg-transparent border-b border-transparent"
+          ? "border-b border-line bg-bg/85 backdrop-blur-xl"
+          : "border-b border-transparent bg-bg/50 backdrop-blur-sm"
       }`}
     >
-      {/* Línea fluida del tema en el borde inferior */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 bg-[length:200%_100%] animate-gradient shadow-[0_0_12px_rgba(56,189,248,0.55)]"
-      />
       <nav
         aria-label="Navegación principal"
-        className="mx-auto flex h-16 md:h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8"
+        className={`mx-auto flex max-w-[1200px] items-center justify-between px-5 transition-all duration-300 sm:px-10 ${
+          scrolled ? "h-16" : "h-20"
+        }`}
       >
-        <a href="#inicio" className="group leading-none" aria-label="Martín Escudero, inicio">
-          <span className="tracking-tight text-[17px] text-white font-bold font-display transition-colors duration-200 group-hover:text-sky-200">
-            Martín Escudero
+        <a
+          href="#inicio"
+          className="group flex items-center gap-2.5"
+          aria-label="Martín Escudero, inicio"
+        >
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line transition-colors duration-200 group-hover:border-accent">
+            <img
+              src={`${import.meta.env.BASE_URL}foto-perfil.webp`}
+              alt=""
+              width={36}
+              height={36}
+              loading="eager"
+              className="h-full w-full object-cover object-[50%_18%]"
+            />
           </span>
-          <span className="block font-sans font-medium text-sky-300/80 tracking-[0.18em] uppercase text-[11px] mt-1">
-            Full Stack Dev
+          <span className="font-display text-[19px] font-semibold tracking-tight text-ink">
+            Martín <span className="font-normal text-muted">Escudero</span>
           </span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8 text-[15px] font-medium text-slate-300">
+        <ul className="hidden items-center gap-8 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="link-underline hover:text-white transition-colors duration-200"
+                className="link-underline text-[13.5px] font-medium text-muted transition-colors duration-200 hover:text-ink"
               >
                 {l.label}
               </a>
@@ -64,50 +72,48 @@ export default function Navbar() {
         <div className="hidden md:block">
           <a
             href="#contacto"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white btn-glow transition-all duration-300 hover:brightness-110 hover:scale-[1.03] active:scale-[0.98]"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-bg transition-all duration-200 hover:-translate-y-px hover:shadow-[0_8px_22px_-8px_rgba(26,26,26,0.55)]"
           >
             Contactar
-            <Mail className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 
         <button
-          className="md:hidden grid place-items-center w-10 h-10 rounded-xl border border-white/10 bg-white/5 text-slate-200"
+          className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-card text-ink md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
         >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Menú móvil */}
       <div
-        className={`md:hidden overflow-hidden transform-gpu bg-[#0b1226]/60 backdrop-blur-xl shadow-[0_24px_48px_-16px_rgba(0,0,0,0.7)] transition-[max-height,opacity] duration-300 ${
-          open
-            ? "max-h-[540px] opacity-100 border-b border-white/10"
-            : "max-h-0 opacity-0"
+        className={`overflow-hidden bg-bg/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 md:hidden ${
+          open ? "max-h-[560px] border-b border-line opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <ul className="px-5 pb-5 pt-1 space-y-1">
+        <ul className="space-y-1 px-5 pb-6 pt-1">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-slate-200 hover:bg-white/5 hover:text-white transition-colors"
+                className="block rounded-xl px-4 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-tag"
               >
                 {l.label}
               </a>
             </li>
           ))}
-          <li className="pt-2">
+          <li className="pt-3">
             <a
               href="#contacto"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-500 px-5 py-3 text-sm font-semibold text-white"
+              className="flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg"
             >
-              Contactar <Mail className="w-4 h-4" />
+              Contactar <ArrowUpRight className="h-4 w-4" />
             </a>
           </li>
         </ul>

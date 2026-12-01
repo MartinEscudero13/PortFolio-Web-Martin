@@ -9,18 +9,25 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.07] bg-[#020610]/80 backdrop-blur">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 md:grid-cols-[1.2fr_2fr]">
+    <footer className="border-t border-line bg-bg">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-10 md:grid-cols-[1.3fr_2fr]">
         <div>
-          <a href="#inicio" className="group inline-block leading-none" aria-label="Martín Escudero, inicio">
-            <span className="font-display font-bold text-lg text-white transition-colors duration-200 group-hover:text-sky-200">
-              Martín Escudero
+          <a href="#inicio" className="group inline-flex items-center gap-2.5" aria-label="Martín Escudero, inicio">
+            <span className="h-9 w-9 overflow-hidden rounded-full border border-line transition-colors duration-200 group-hover:border-accent">
+              <img
+                src={`${import.meta.env.BASE_URL}foto-perfil.webp`}
+                alt=""
+                width={36}
+                height={36}
+                loading="lazy"
+                className="h-full w-full object-cover object-[50%_18%]"
+              />
             </span>
-            <span className="block text-[10px] font-sans font-medium text-sky-300/70 tracking-[0.2em] uppercase mt-1">
-              Full Stack Dev
+            <span className="font-display text-[18px] font-semibold tracking-tight text-ink">
+              Martín <span className="font-normal text-muted">Escudero</span>
             </span>
           </a>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
+          <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-muted">
             Desarrollador Full Stack. Sitio desarrollado con dedicación y pasión por el desarrollo web.
           </p>
           <div className="mt-5 flex gap-2.5">
@@ -31,47 +38,51 @@ export default function Footer() {
                 target={s.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid place-items-center w-9 h-9 rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition-all duration-300 hover:text-white hover:border-sky-400/40 hover:shadow-[0_0_18px_-4px_rgba(56,189,248,0.6)] hover:-translate-y-0.5"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent-deep"
               >
-                <s.icon className="w-4 h-4" />
+                <s.icon className="h-4 w-4" />
               </a>
             ))}
           </div>
         </div>
 
-        <nav className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm" aria-label="Enlaces de pie de página">
+        <nav className="grid grid-cols-2 gap-8 text-[13.5px] sm:grid-cols-3" aria-label="Enlaces de pie de página">
           <div>
-            <h3 className="font-semibold text-white text-[13px] uppercase tracking-widest">Navegación</h3>
-            <ul className="mt-4 space-y-2.5 text-slate-400">
-              <li><a className="hover:text-white transition-colors" href="#inicio">Inicio</a></li>
-              <li><a className="hover:text-white transition-colors" href="#sobremi">Sobre mí</a></li>
-              <li><a className="hover:text-white transition-colors" href="#tecnologias">Tecnologías</a></li>
-              <li><a className="hover:text-white transition-colors" href="#certificacion">Certificación</a></li>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">Navegación</h3>
+            <ul className="mt-4 space-y-2.5 text-muted">
+              <li><a className="transition-colors hover:text-ink" href="#inicio">Inicio</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#sobremi">Sobre mí</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#tecnologias">Tecnologías</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#certificacion">Certificación</a></li>
               {/* TODO: reactiva cuando publiques tus proyectos <li><a href="#proyectos">Proyectos</a></li> */}
-              <li><a className="hover:text-white transition-colors" href="#contacto">Contacto</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#contacto">Contacto</a></li>
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-white text-[13px] uppercase tracking-widest">Contacto</h3>
-            <ul className="mt-4 space-y-2.5 text-slate-400">
-              <li><a className="hover:text-white transition-colors" href="https://wa.me/5492613907099" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              <li><a className="hover:text-white transition-colors" href="https://www.linkedin.com/in/martin-escudero-466586303" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a className="hover:text-white transition-colors" href="mailto:MartinDeveloperWeb@gmail.com">Email</a></li>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">Contacto</h3>
+            <ul className="mt-4 space-y-2.5 text-muted">
+              <li><a className="transition-colors hover:text-ink" href="https://wa.me/5492613907099" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a className="transition-colors hover:text-ink" href="https://www.linkedin.com/in/martin-escudero-466586303" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="transition-colors hover:text-ink" href="mailto:MartinDeveloperWeb@gmail.com">Email</a></li>
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-white text-[13px] uppercase tracking-widest">Recursos</h3>
-            <ul className="mt-4 space-y-2.5 text-slate-400">
-              <li><a className="hover:text-white transition-colors" href={`${import.meta.env.BASE_URL}cv-escudero.pdf`} download="CV-Martin-Escudero.pdf">Descargar CV</a></li>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">Recursos</h3>
+            <ul className="mt-4 space-y-2.5 text-muted">
+              <li><a className="transition-colors hover:text-ink" href={`${import.meta.env.BASE_URL}cv-escudero.pdf`} download="CV-Martin-Escudero.pdf">Descargar CV</a></li>
+              <li><a className="transition-colors hover:text-ink" href="#inicio">Volver arriba ↑</a></li>
             </ul>
           </div>
         </nav>
       </div>
-      <div className="border-t border-white/[0.06]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-slate-600">
-          <p>© {new Date().getFullYear()} — <span className="text-sky-300/90">Martín Escudero.</span> Todos los derechos reservados.</p>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-2 px-5 py-6 text-[12.5px] text-muted sm:flex-row sm:px-10">
+          <p>
+            © {new Date().getFullYear()} — <span className="font-medium text-ink">Martín Escudero.</span> Todos los derechos reservados.
+          </p>
           <p className="inline-flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Disponible para nuevos proyectos
           </p>
         </div>

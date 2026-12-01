@@ -1,22 +1,23 @@
 # Martín Escudero — Portfolio Full Stack
 
-Portfolio personal de **Martín Escudero**, Desarrollador Full Stack. Diseño oscuro premium,
-minimalista y tecnológico, optimizado para rendimiento en móvil y desktop.
+Portfolio personal de **Martín Escudero**, Desarrollador Full Stack. Diseño editorial claro
+(crema cálido y acento violeta) con tipografía serif **Fraunces** + **Sora**, optimizado para
+rendimiento en móvil y desktop.
 
 ## Stack
 
 - **React 19 + Vite 8** — UI y build (animaciones vía `LazyMotion` + `domAnimation`)
-- **Tailwind CSS v4** — estilos
-- **Framer Motion** — animaciones (scroll-reveal, parallax solo desktop, modal, preloader)
+- **Tailwind CSS v4** — estilos y sistema de diseño (`@theme` con tokens del sitio)
+- **Framer Motion** — animaciones (scroll-reveal, modal, preloader)
 - **Lucide** — iconos (+ 1 icono de marca propio en `src/components/icons.jsx`)
 - **EmailJS** — formulario de contacto con honeypot anti-spam (sin backend)
 
 ## Secciones
 
-Preloader boot · Inicio (foto + typewriter + redes + CV) · Sobre mí + Cómo trabajo ·
-Tecnologías (9 skills con niveles, barras `scaleX` solo-GPU) · Certificación QA ·
-Contacto (EmailJS + modal) — y `Projects.jsx` lista pero **comentada** hasta publicar
-los repositorios.
+Preloader sobrio · Inicio (retrato + typewriter + redes + datos + CV) · Sobre mí + Cómo trabajo ·
+Marquesina de tecnologías · Tecnologías (10 skills con niveles) · Certificación QA ·
+Contacto (banda destacada + EmailJS + modal) — y `Projects.jsx` lista pero **comentada**
+hasta publicar los repositorios.
 
 ## Desarrollo
 
@@ -63,5 +64,7 @@ VITE_EMAILJS_PUBLIC_KEY=tu_public_key
 ## Notas de rendimiento
 
 - Imágenes en WebP con fallback JPEG/PNG (`sharp`, scripts ad-hoc, no dependencia).
-- Partículas y parallax adaptados a móvil (`src/hooks/useMedia.js`).
+- Secciones bajo el fold en chunks separados (`React.lazy` + `Suspense`) para acelerar la primera pintura.
+- Fondo sin canvas ni partículas: sólo capas estáticas (halos + retícula de puntos).
+- Movimiento respetado con `prefers-reduced-motion` (animaciones y marquesina desactivadas).
 - Rollback de seguridad: tag `pre-perf` / rama `backup/pre-perf`.

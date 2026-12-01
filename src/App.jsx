@@ -8,6 +8,7 @@ import Preloader from "./components/Preloader";
 /* Code-splitting: las secciones bajo el fold viajan en chunks separados
    y no bloquean la primera pintura (Hero). */
 const About = lazy(() => import("./components/About"));
+const TechMarquee = lazy(() => import("./components/TechMarquee"));
 const TechSection = lazy(() => import("./components/TechSection"));
 const Certification = lazy(() => import("./components/Certification"));
 // TODO: para activar la sección Proyectos, descomenta la siguiente línea
@@ -52,11 +53,11 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-dvh bg-[#030712] text-slate-100 antialiased">
+    <div className="relative min-h-dvh bg-bg text-ink antialiased">
       <AnimatePresence>{loading && <Preloader key="preloader" />}</AnimatePresence>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-sky-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
       >
         Saltar al contenido
       </a>
@@ -66,6 +67,7 @@ export default function App() {
         <Hero />
         <Suspense fallback={<SectionFallback />}>
           <About />
+          <TechMarquee />
           <TechSection />
           <Certification />
           {/* TODO: descomenta para publicar tus proyectos

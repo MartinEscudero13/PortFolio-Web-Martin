@@ -3,7 +3,7 @@ import { m, useReducedMotion } from "framer-motion";
 export default function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className = "",
   once = true,
 }) {
@@ -14,7 +14,7 @@ export default function Reveal({
       initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </m.div>

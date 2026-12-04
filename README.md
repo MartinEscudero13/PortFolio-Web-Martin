@@ -15,9 +15,8 @@ rendimiento en móvil y desktop.
 ## Secciones
 
 Preloader sobrio · Inicio (retrato + typewriter + redes + datos + CV) · Sobre mí + Cómo trabajo ·
-Marquesina de tecnologías · Tecnologías (10 skills con niveles) · Certificación QA ·
-Contacto (banda destacada + EmailJS + modal) — y `Projects.jsx` lista pero **comentada**
-hasta publicar los repositorios.
+Marquesina de tecnologías · Tecnologías (10 skills con niveles) · Certificación QA · Proyectos ·
+Contacto (banda destacada + EmailJS + modal).
 
 ## Desarrollo
 
@@ -56,12 +55,16 @@ VITE_EMAILJS_PUBLIC_KEY=tu_public_key
    con los secrets y publica `dist/`). El `base: "./"` de `vite.config.js`
    hace que funcione tanto en `usuario.github.io/repo/` como en dominio propio.
 
-## Activar la sección Proyectos
+## Proyectos
 
-1. En `src/components/Projects.jsx` reemplazá cada `href: "#"` (marcados con `TODO`)
-   por la URL real del repositorio.
-2. Descomentá `<Projects />` en `src/App.jsx` y el link en
-   `src/components/Navbar.jsx` (+ `Footer.jsx`).
+La sección `Proyectos` está activa. Para sumar uno nuevo, agregá un objeto al
+array `PROJECTS` en `src/components/Projects.jsx` con `icon`, `img` (archivo en
+`public/`), `alt`, `title`, `desc`, `tags` y `href`. Si la imagen es `.png`,
+conviene generar también el `.webp` con el mismo nombre base (el componente lo
+usa vía `<picture>`).
+
+El proyecto actual (**Tu Rincón Pet & +**) enlaza a su demo pública con datos de
+ejemplo; el repositorio es privado y no se enlaza.
 
 ## Notas de rendimiento
 

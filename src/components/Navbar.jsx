@@ -6,8 +6,7 @@ const LINKS = [
   { label: "Sobre mí", href: "#sobremi" },
   { label: "Tecnologías", href: "#tecnologias" },
   { label: "Certificación", href: "#certificacion" },
-  // TODO: reactiva esta línea cuando publiques tus proyectos (y descomenta <Projects /> en App.jsx)
-  // { label: "Proyectos", href: "#proyectos" },
+  { label: "Proyectos", href: "#proyectos" },
   { label: "Contacto", href: "#contacto" },
 ];
 
@@ -56,7 +55,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
@@ -69,7 +68,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <a
             href="#contacto"
             className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-bg transition-all duration-200 hover:-translate-y-px hover:shadow-[0_8px_22px_-8px_rgba(26,26,26,0.55)]"

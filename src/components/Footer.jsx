@@ -54,7 +54,7 @@ export default function Footer() {
               <li><a className="transition-colors hover:text-ink" href="#sobremi">Sobre mí</a></li>
               <li><a className="transition-colors hover:text-ink" href="#tecnologias">Tecnologías</a></li>
               <li><a className="transition-colors hover:text-ink" href="#certificacion">Certificación</a></li>
-              {/* TODO: reactiva cuando publiques tus proyectos <li><a href="#proyectos">Proyectos</a></li> */}
+              <li><a className="transition-colors hover:text-ink" href="#proyectos">Proyectos</a></li>
               <li><a className="transition-colors hover:text-ink" href="#contacto">Contacto</a></li>
             </ul>
           </div>

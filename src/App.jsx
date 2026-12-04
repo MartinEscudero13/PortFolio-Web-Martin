@@ -11,9 +11,7 @@ const About = lazy(() => import("./components/About"));
 const TechMarquee = lazy(() => import("./components/TechMarquee"));
 const TechSection = lazy(() => import("./components/TechSection"));
 const Certification = lazy(() => import("./components/Certification"));
-// TODO: para activar la sección Proyectos, descomenta la siguiente línea
-// (y el link "Proyectos" en Navbar.jsx + Footer.jsx)
-// import Projects from "./components/Projects";
+const Projects = lazy(() => import("./components/Projects"));
 const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -70,9 +68,7 @@ export default function App() {
           <TechMarquee />
           <TechSection />
           <Certification />
-          {/* TODO: descomenta para publicar tus proyectos
           <Projects />
-          */}
           <Contact />
         </Suspense>
       </main>

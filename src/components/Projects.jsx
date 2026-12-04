@@ -11,7 +11,7 @@ import Reveal from "./Reveal";
 const PROJECTS = [
   {
     icon: PawPrint,
-    img: `${import.meta.env.BASE_URL}proyecto-turinconpet-login-2.png`,
+    img: `${import.meta.env.BASE_URL}proyecto-turinconpet-login-3.png`,
     alt: "Pantalla de acceso del sistema Tu Rincón Pet & +",
     title: "Tu Rincón Pet & +",
     subtitle: "Sistema de gestión para pet shop",

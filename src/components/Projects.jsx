@@ -14,7 +14,8 @@ const PROJECTS = [
     img: `${import.meta.env.BASE_URL}proyecto-turinconpet-login.png`,
     alt: "Pantalla de acceso del sistema Tu Rincón Pet & +",
     title: "Tu Rincón Pet & +",
-    subtitle: "Sistema de gestión para pet shop — en producción",
+    subtitle: "Sistema de gestión para pet shop",
+    status: "En funcionamiento",
     desc: "Sistema completo para un pet shop real: ventas, caja y turnos, inventario con alertas de stock, clientes con cuenta corriente, compras, presupuestos y reportes. Backend en FastAPI + SQLite y frontend en React, con backups automáticos y despliegue local.",
     tags: ["React", "FastAPI", "SQLite"],
     href: "https://turinconpet-demo.vercel.app",
@@ -29,10 +30,10 @@ export default function Projects() {
         <Reveal>
           <p className="section-label">Proyectos</p>
           <h2 className="section-title mt-3">
-            Trabajo <span className="text-gradient">seleccionado</span>
+            Soluciones <span className="text-gradient">en producción</span>
           </h2>
           <p className="section-headline">
-            Una muestra de lo que construyo: aplicaciones completas, del frontend a la base de datos.
+            Software desarrollado e implementado para resolver necesidades reales de negocios.
           </p>
         </Reveal>
 
@@ -60,6 +61,12 @@ export default function Projects() {
                     <div>
                       <h3 className="font-display text-xl font-semibold tracking-tight text-ink">{p.title}</h3>
                       {p.subtitle && <p className="mt-0.5 text-[12.5px] font-medium text-muted">{p.subtitle}</p>}
+                      {p.status && (
+                        <p className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-medium text-muted">
+                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2e9e6a]" />
+                          {p.status}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <p className="mt-4 flex-1 text-[14px] leading-relaxed text-muted">{p.desc}</p>
